@@ -1,9 +1,10 @@
 import { useState } from "react";
 import "./Home.css";
 
-// 상단 알림 아이템 (상추, 사과 등 D+ 아이템)
-const AlertItem = ({ name, dDay }) => (
-  <div className="fridge-item alert">
+
+// 상단 알림 아이템 (상추, 사과 등 D+ 또는 D-DAY 아이템)
+const AlertItem = ({ name, dDay, onClick }) => (
+  <div className="fridge-item alert" onClick={onClick} style={{ cursor: "pointer" }}>
     <span className="icon status-alert">⚠️</span>
     <span className="item-name">{name}</span>
     <span className="d-day alert-text">{dDay}</span>
@@ -11,61 +12,78 @@ const AlertItem = ({ name, dDay }) => (
 );
 
 // 일반 식재료 아이템 (냉장, 냉동용 D- 아이템)
-const NormalItem = ({ name, dDay }) => (
-  <div className="fridge-item normal">
+const NormalItem = ({ name, dDay, onClick}) => (
+  <div className="fridge-item normal" onClick={onClick} style={{ cursor: "pointer" }}>
     <span className="icon status-safe">✅</span>
     <span className="item-name">{name}</span>
     <span className="d-day safe-text">{dDay}</span>
   </div>
 );
 
-const Home = ({ onAddClick, onSearch }) => {
+// 💡 입력된 유통기한 날짜 문자열로 오늘 기준 D-Day를 계산하는 함수
+const calculateDDay = (targetDate) => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0); // 시간 단위를 맞추기 위해 초기화
+  
+  const target = new Date(targetDate);
+  target.setHours(0, 0, 0, 0);
+
+  const diffTime = target - today;
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  if (diffDays === 0) return "D-DAY";
+  if (diffDays < 0) return `D+${Math.abs(diffDays)}`;
+  return `D-${diffDays}`;
+};
+
+const Home = ({ onAddClick, onSearch, onFoodClick, foods = [] }) => {
   const [searchText, setSearchText] = useState("");
-  // 예시 데이터 (추후 API나 상태 관리로 확장 가능)
-  const alertItems = [
-    { id: 1, name: '상추', dDay: 'D+3' },
-    { id: 2, name: '사과', dDay: 'D+2' },
-    { id: 3, name: '당근', dDay: 'D+1' },
-    { id: 4, name: '우유', dDay: 'D-DAY' },
-  ];
 
-  const fridgeItems = [
-    { id: 1, name: '복숭아', dDay: 'D-3' },
-    { id: 2, name: '키위', dDay: 'D-3' },
-    { id: 3, name: '포도', dDay: 'D-5' },
-    { id: 4, name: '버섯', dDay: 'D-5' },
-    { id: 5, name: '양배추', dDay: 'D-7' },
-  ];
+  const filteredFoods = foods.filter((item) =>
+    item.name.toLowerCase().includes(searchText.toLowerCase())
+  );
 
-  const freezerItems = [
-    { id: 1, name: '만두', dDay: 'D-52' },
-    { id: 2, name: '치킨', dDay: 'D-53' },
-    { id: 3, name: '아이스크림', dDay: 'D-58' },
-  ];
+  const alertItems = filteredFoods.filter((item) => {
+    const dDayStr = calculateDDay(item.date);
+    return dDayStr === "D-DAY" || dDayStr.startsWith("D+");
+  });
+
+  const fridgeItems = filteredFoods.filter((item) => {
+    const dDayStr = calculateDDay(item.date);
+    return dDayStr.startsWith("D-") && item.place === "냉장";
+  });
+
+  const freezerItems = filteredFoods.filter((item) => {
+    const dDayStr = calculateDDay(item.date);
+    return dDayStr.startsWith("D-") && item.place === "냉동";
+  });
 
   return (
     <div className="fridge-app-container">
-      {/* 1. 상단 바 (검색창 & 요리사 모자 아이콘) */}
       <header className="fridge-header">
         <div className="search-bar-container">
           <input
-              type="text"
-              className="search-bar"
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
+            type="text"
+            className="search-bar"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder="식재료 검색..."
           />
           <span className="search-icon" onClick={() => onSearch(searchText)}>🔍</span>
         </div>
         <button className="recipe-btn">🧑‍🍳</button>
       </header>
 
-      {/* 냉장고 내부를 형상화한 메인 스페이스 */}
       <main className="fridge-interior">
-        
         {/* 2. 유통기한 임박/지남 경고 영역 */}
         <section className="alert-section">
-          {alertItems.map(item => (
-            <AlertItem key={item.id} name={item.name} dDay={item.dDay} />
+          {alertItems.map((item, index) => (
+            <AlertItem 
+              key={item.id || index} 
+              name={item.name} 
+              dDay={calculateDDay(item.date)} 
+              onClick={() => onFoodClick(item)} // 💡 클릭 시 해당 item 전달
+            />
           ))}
         </section>
 
@@ -75,35 +93,38 @@ const Home = ({ onAddClick, onSearch }) => {
         <section className="fridge-section">
           <div className="section-badge">냉장</div>
           <div className="items-grid">
-            {fridgeItems.map(item => (
-              <NormalItem key={item.id} name={item.name} dDay={item.dDay} />
+            {fridgeItems.map((item, index) => (
+              <NormalItem 
+                key={item.id || index} 
+                name={item.name} 
+                dDay={calculateDDay(item.date)} 
+                onClick={() => onFoodClick(item)} // 💡 클릭 시 해당 item 전달
+              />
             ))}
           </div>
         </section>
 
-        <hr className="fridge-shelf" />
         <hr className="fridge-shelf" />
 
         {/* 4. 냉동실 영역 */}
         <section className="freezer-section">
           <div className="section-badge">냉동</div>
           <div className="items-grid">
-            {freezerItems.map(item => (
-              <NormalItem key={item.id} name={item.name} dDay={item.dDay} />
+            {freezerItems.map((item, index) => (
+              <NormalItem 
+                key={item.id || index} 
+                name={item.name} 
+                dDay={calculateDDay(item.date)} 
+                onClick={() => onFoodClick(item)} // 💡 클릭 시 해당 item 전달
+              />
             ))}
           </div>
         </section>
       </main>
 
-      {/* 5. 하단 플로팅 버튼 (휴지통 & 추가) */}
       <footer className="fridge-footer">
         <button className="footer-btn delete-btn">🗑️</button>
-        <button
-          className="footer-btn add-btn"
-          onClick={onAddClick}
-        >
-          ＋
-        </button>
+        <button className="footer-btn add-btn" onClick={onAddClick}>＋</button>
       </footer>
     </div>
   );
