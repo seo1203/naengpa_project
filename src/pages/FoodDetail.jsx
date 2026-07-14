@@ -1,10 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./FoodDetail.css";
 
-const FoodDetail = () => {
+const FoodDetail = ({ onClose, food }) => {
     const [name, setName] = useState("");
     const [date, setDate] = useState("");
     const [place, setPlace] = useState("");
+
+    useEffect(() => {
+        if (food) {
+            setName(food.name);
+            setDate(food.date);
+            setPlace(food.place);
+        }
+    }, [food]);
 
     const handleDelete = () => {
         alert(`${name} 정보를 삭제합니다.`);
@@ -18,6 +26,12 @@ const FoodDetail = () => {
         <div className="detail-page">
             <div className="detail-card">
                 <h2>식재료 정보</h2>
+                <button
+                    className="close-btn"
+                    onClick={onClose}
+                >
+                    ✕
+                </button>
 
                 <label>식재료</label>
                 <input 

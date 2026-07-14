@@ -1,7 +1,7 @@
 import "./FoodAdd.css";
 import { useState } from "react";
 
-const FoodAdd = () => {
+const FoodAdd = ({ onClose }) => {
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [place, setPlace] = useState("");
@@ -21,6 +21,9 @@ const FoodAdd = () => {
       <div className="add-card">
 
         <h2>식재료 추가하기</h2>
+        <button className="close-btn" onClick={onClose}>
+          ✕
+        </button>
 
         <label>식재료</label>
         <input
@@ -43,7 +46,7 @@ const FoodAdd = () => {
           onChange={(e)=>setPlace(e.target.value)}
         />
 
-        <button onClick={handleAdd}>
+        <button className="add-button" onClick={handleAdd}>
           추가
         </button>
 
