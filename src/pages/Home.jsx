@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "./Home.css";
 
+import FoodAdd from "./FoodAdd";
+import FoodDetail from "./FoodDetail";
 
 // 상단 알림 아이템 (상추, 사과 등 D+ 또는 D-DAY 아이템)
 const AlertItem = ({ name, dDay, onClick }) => (
@@ -36,7 +38,22 @@ const calculateDDay = (targetDate) => {
   return `D-${diffDays}`;
 };
 
-const Home = ({ onAddClick, onSearch, onFoodClick, foods = [] }) => {
+const Home = ({
+  onAddClick,
+  onSearch,
+  onFoodClick,
+  foods = [],
+
+  isAddOpen,
+  isDetailOpen,
+
+  selectedFood,
+
+  onCloseAdd,
+  onCloseDetail,
+
+  onAddFood,
+}) => {
   const [searchText, setSearchText] = useState("");
 
   const filteredFoods = foods.filter((item) =>
@@ -126,6 +143,19 @@ const Home = ({ onAddClick, onSearch, onFoodClick, foods = [] }) => {
         <button className="footer-btn delete-btn">🗑️</button>
         <button className="footer-btn add-btn" onClick={onAddClick}>＋</button>
       </footer>
+      {isAddOpen && (
+        <FoodAdd
+          onClose={onCloseAdd}
+          onAddFood={onAddFood}
+        />
+      )}
+
+      {isDetailOpen && (
+        <FoodDetail
+          onClose={onCloseDetail}
+          food={selectedFood}
+        />
+      )}
     </div>
   );
 };

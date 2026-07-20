@@ -4,22 +4,17 @@
     box-sizing: border-box;
 }
 
-.detail-page {
-    position: fixed;
+.detail-page{
+    position:absolute;
+    inset:0;
 
-    top: 0;
-    left: 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
-    width: 100vw;
-    height: 100vh;
+    background:rgba(0,0,0,.4);
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background: rgba(0, 0, 0, 0.4);
-
-    z-index: 999;
+    z-index:999;
 }
 
 .detail-card {

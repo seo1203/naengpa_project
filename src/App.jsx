@@ -1,7 +1,5 @@
 import { useState } from "react";
 import Home from "./pages/Home";
-import FoodAdd from "./pages/FoodAdd";
-import FoodDetail from "./pages/FoodDetail";
 
 function App() {
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -52,28 +50,22 @@ function App() {
   };
 
   return (
-    <>
-      <Home
-        foods={foods}
-        onAddClick={() => setIsAddOpen(true)}
-        onSearch={handleSearch}
-        onFoodClick={handleFoodClick}
-      />
+    <Home
+      foods={foods}
+      onAddClick={() => setIsAddOpen(true)}
+      onSearch={handleSearch}
+      onFoodClick={handleFoodClick}
 
-      {isAddOpen && (
-        <FoodAdd 
-          onClose={() => setIsAddOpen(false)} 
-          onAddFood={handleAddFood} 
-        />
-      )}
+      isAddOpen={isAddOpen}
+      isDetailOpen={isDetailOpen}
 
-      {isDetailOpen && (
-        <FoodDetail
-          onClose={() => setIsDetailOpen(false)}
-          food={selectedFood}
-        />
-      )}
-    </>
+      selectedFood={selectedFood}
+
+      onCloseAdd={() => setIsAddOpen(false)}
+      onCloseDetail={() => setIsDetailOpen(false)}
+
+      onAddFood={handleAddFood}
+    />
   );
 }
 
