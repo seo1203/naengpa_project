@@ -1,0 +1,69 @@
+import { useState, useEffect } from "react";
+import "./FoodDetail.css";
+
+const FoodDetail = ({ onClose, food }) => {
+    const [name, setName] = useState("");
+    const [date, setDate] = useState("");
+    const [place, setPlace] = useState("");
+
+    useEffect(() => {
+        if (food) {
+            setName(food.name);
+            setDate(food.date);
+            setPlace(food.place);
+        }
+    }, [food]);
+
+    const handleDelete = () => {
+        alert(`${name} 정보를 삭제합니다.`);
+    };
+
+    const handleEat = () => {
+        alert(`${name} 맛있게 드셨나요? 완료 처리를 합니다.`);
+    };
+
+    return (
+        <div className="detail-page">
+            <div className="detail-card">
+                <h2>식재료 정보</h2>
+                <button
+                    className="close-btn"
+                    onClick={onClose}
+                >
+                    ✕
+                </button>
+
+                <label>식재료</label>
+                <input 
+                    type="text"
+                    value={name} 
+                    onChange={(e) => setName(e.target.value)} 
+                />
+
+                <label>유통기한</label>
+                <input 
+                    type="date" 
+                    value={date} 
+                    onChange={(e) => setDate(e.target.value)} 
+                />
+
+                <label>보관위치</label>
+                <input 
+                    type="text"
+                    value={place} 
+                    onChange={(e) => setPlace(e.target.value)} 
+                />
+
+                <button className="trash" onClick={handleDelete}>
+                    지구야 미안해
+                </button>
+
+                <button className="eat" onClick={handleEat}>
+                    맛있게 먹었어요!
+                </button>
+            </div>
+        </div>
+    );
+};
+
+export default FoodDetail;
