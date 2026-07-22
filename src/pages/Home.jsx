@@ -36,7 +36,7 @@ const calculateDDay = (targetDate) => {
   return `D-${diffDays}`;
 };
 
-const Home = ({ onAddClick, onSearch, onFoodClick, foods = [] }) => {
+const Home = ({ onAddClick, onSearch, onFoodClick, foods, onChefClick= [] }) => {
   const [searchText, setSearchText] = useState("");
 
   const filteredFoods = foods.filter((item) =>
@@ -71,7 +71,7 @@ const Home = ({ onAddClick, onSearch, onFoodClick, foods = [] }) => {
           />
           <span className="search-icon" onClick={() => onSearch(searchText)}>🔍</span>
         </div>
-        <button className="recipe-btn">🧑‍🍳</button>
+        <button className="recipe-btn"  onClick={onChefClick}>🧑‍🍳</button>
       </header>
 
       <main className="fridge-interior">
