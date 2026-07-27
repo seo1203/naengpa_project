@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "./FoodDetail.css";
 
-const FoodDetail = ({ onClose, food }) => {
+const FoodDetail = ({ onClose, food, onDelete }) => {
     const [name, setName] = useState("");
     const [date, setDate] = useState("");
     const [place, setPlace] = useState("");
@@ -15,11 +15,13 @@ const FoodDetail = ({ onClose, food }) => {
     }, [food]);
 
     const handleDelete = () => {
-        alert(`${name} 정보를 삭제합니다.`);
+        alert(`${name}를 삭제했습니다. 😢`);
+        onDelete(food.id, "earth");
     };
 
     const handleEat = () => {
-        alert(`${name} 맛있게 드셨나요? 완료 처리를 합니다.`);
+        alert(`${name} 맛있게 드셨나요? 완료 처리를 합니다. 😋`);
+        onDelete(food.id, "eat");
     };
 
     return (

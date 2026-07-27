@@ -1,11 +1,20 @@
 import { useState } from "react";
 import "./Home.css";
+import checkIcon from "../assets/check.png";
+import warningIcon from "../assets/warning.png";
+import searchIcon from "../assets/search.png";
+import chefIcon from "../assets/chef.png";
+import trashcanIcon from "../assets/trashcan.png";
 
 
 // 상단 알림 아이템 (상추, 사과 등 D+ 또는 D-DAY 아이템)
 const AlertItem = ({ name, dDay, onClick }) => (
   <div className="fridge-item alert" onClick={onClick} style={{ cursor: "pointer" }}>
-    <span className="icon status-alert">⚠️</span>
+    <img
+      src={warningIcon}
+      alt="경고"
+      className="warning-icon"
+    />
     <span className="item-name">{name}</span>
     <span className="d-day alert-text">{dDay}</span>
   </div>
@@ -14,7 +23,11 @@ const AlertItem = ({ name, dDay, onClick }) => (
 // 일반 식재료 아이템 (냉장, 냉동용 D- 아이템)
 const NormalItem = ({ name, dDay, onClick}) => (
   <div className="fridge-item normal" onClick={onClick} style={{ cursor: "pointer" }}>
-    <span className="icon status-safe">✅</span>
+    <img
+      src={checkIcon}
+      alt="안전"
+      className="check-icon"
+    />
     <span className="item-name">{name}</span>
     <span className="d-day safe-text">{dDay}</span>
   </div>
@@ -36,7 +49,14 @@ const calculateDDay = (targetDate) => {
   return `D-${diffDays}`;
 };
 
-const Home = ({ onAddClick, onSearch, onFoodClick, foods, onChefClick= [] }) => {
+const Home = ({
+  onAddClick,
+  onSearch,
+  onFoodClick,
+  foods,
+  onChefClick = [],
+  onStatisticsClick,
+}) => {
   const [searchText, setSearchText] = useState("");
 
   const filteredFoods = foods.filter((item) =>
@@ -69,9 +89,16 @@ const Home = ({ onAddClick, onSearch, onFoodClick, foods, onChefClick= [] }) => 
             onChange={(e) => setSearchText(e.target.value)}
             placeholder="식재료 검색..."
           />
-          <span className="search-icon" onClick={() => onSearch(searchText)}>🔍</span>
+          <img
+            src={searchIcon}
+            alt="검색"
+            className="search-icon"
+            onClick={() => onSearch(searchText)}
+          />
         </div>
-        <button className="recipe-btn"  onClick={onChefClick}>🧑‍🍳</button>
+        <button className="recipe-btn" onClick={onChefClick}>
+          <img src={chefIcon} alt="요리 도우미" className="chef-icon" />
+        </button>
       </header>
 
       <main className="fridge-interior">
@@ -123,7 +150,12 @@ const Home = ({ onAddClick, onSearch, onFoodClick, foods, onChefClick= [] }) => 
       </main>
 
       <footer className="fridge-footer">
-        <button className="footer-btn delete-btn">🗑️</button>
+        <button
+          className="footer-btn delete-btn"
+          onClick={onStatisticsClick}
+        >
+          <img src={trashcanIcon} alt="절감 기록" className="footer-icon" />
+        </button>
         <button className="footer-btn add-btn" onClick={onAddClick}>＋</button>
       </footer>
     </div>

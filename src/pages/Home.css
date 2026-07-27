@@ -178,3 +178,40 @@
   background-color: #0b1d44; /* 남색 플러스 배경 */
   color: white;
 }
+
+.warning-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  margin-right: 8px;
+}
+
+.search-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  object-fit: contain;
+}
+
+.recipe-btn {
+  cursor: pointer;
+}
+
+.chef-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.check-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  margin-right: 8px;
+}
+
+.footer-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
