@@ -50,11 +50,28 @@ const FoodDetail = ({ onClose, food, onDelete }) => {
                 />
 
                 <label>보관위치</label>
-                <input 
-                    type="text"
-                    value={place} 
-                    onChange={(e) => setPlace(e.target.value)} 
-                />
+
+                <div className="radio-group">
+                    <label>
+                        <input
+                        type="radio"
+                        value="냉장"
+                        checked={place === "냉장"}
+                        onChange={(e) => setPlace(e.target.value)}
+                        />
+                        냉장
+                    </label>
+
+                    <label>
+                        <input
+                        type="radio"
+                        value="냉동"
+                        checked={place === "냉동"}
+                        onChange={(e) => setPlace(e.target.value)}
+                        />
+                        냉동
+                    </label>
+                </div>
 
                 <button className="trash" onClick={handleDelete}>
                     지구야 미안해
