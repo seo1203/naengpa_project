@@ -118,7 +118,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: modalFadeIn 0.25s ease-out;
 }
 
 /* 우측 상단 닫기(X) 버튼 (필요 시 주석 해제) */
@@ -140,15 +139,13 @@
   margin: 0 0 12px 0;
   text-align: center;
   letter-spacing: -0.5px;
+
+  padding-bottom: 12px; 
+  border-bottom: 3px solid #333333; width: 90%;
+  margin: 0 auto 50px auto;
 }
 
-/* 타이틀 구분선 */
-.title-divider {
-  width: 80%;
-  height: 2px;
-  background-color: #333333;
-  margin-bottom: 40px;
-}
+
 
 /* 메뉴 버튼 목록 */
 .modal-menu-list {
@@ -193,16 +190,4 @@
 .chef-avatar-img {
   width: 80px;
   height: auto;
-}
-
-/* 등장 애니메이션 */
-@keyframes modalFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
 }

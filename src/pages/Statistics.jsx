@@ -59,6 +59,7 @@ const Statistics = ({
         </button>
 
         <h2>냉장고 리포트</h2>
+        <div className="title-divider"></div>
 
         <div className="chart-box">
           <Doughnut data={data} />
@@ -74,7 +75,7 @@ const Statistics = ({
             </strong>
           </p>
 
-          <p className="eatCount-text">
+          <p>
             맛있게 먹었어요 😋 :
             <strong>
                 {" "}

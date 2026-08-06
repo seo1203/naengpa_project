@@ -1,13 +1,18 @@
 import './ChefHelper.css';
 
 export default function ChefHelper({ onClose, onSelectMenu }) {
-  const handleMenuClick = (menuName) => {
+  const handleMenuClick = (menuName, url) => {
+    alert(`${menuName} 페이지로 이동합니다.`);
+
     if (onSelectMenu) {
       onSelectMenu(menuName);
-    } else {
-      alert(`${menuName} 기능으로 이동합니다.`);
     }
-    onClose(); // 메뉴 클릭 후 모달 닫기
+
+    if (url) {
+      window.location.href = url;
+    }
+
+    onClose();
   };
 
   return (
@@ -19,23 +24,52 @@ export default function ChefHelper({ onClose, onSelectMenu }) {
         </button>
 
         <h2 className="modal-title">도와주세요! 쉐프님</h2>
-        <div className="title-divider"></div>
 
         {/* 메뉴 리스트 */}
         <div className="modal-menu-list">
-          <button className="menu-btn" onClick={() => handleMenuClick("레시피 추천")}>
-            레시피 추천
+          <button
+            type="button"
+            className="menu-btn"
+            onClick={() =>
+              handleMenuClick(
+                "만개의 레시피",
+                "https://www.10000recipe.com/index.html"
+              )
+            }
+          >
+            만개의 레시피
           </button>
-          <button className="menu-btn" onClick={() => handleMenuClick("올바른 보관법")}>
-            올바른 보관법
+          <button
+            type="button"
+            className="menu-btn"
+            onClick={() =>
+              handleMenuClick(
+                "영양정보 찾아보기",
+                "https://various.foodsafetykorea.go.kr/nutrient/general/food/firstList.do"
+              )
+            }
+          >
+            영양정보 찾아보기
           </button>
-          <button className="menu-btn" onClick={() => handleMenuClick("상함 여부 판단법")}>
-            상함 여부 판단법
+          <button
+            type="button"
+            className="menu-btn"
+            onClick={() =>
+              handleMenuClick(
+                "식품 안전 섭취 가이드",
+                "https://www.foodsafetykorea.go.kr/guide/"
+              )
+            }
+          >
+            식품 안전 섭취 가이드
           </button>
         </div>
 
-        {/* 아바타 이미지 */}
-        <div className="chef-avatar-wrapper">
+        {/* 아바타 이미지 (클릭 이벤트 완전 차단) */}
+        <div
+          className="chef-avatar-wrapper"
+          onClick={(e) => e.stopPropagation()}
+        >
           <img
             src="/chef-avatar.png"
             alt="Chef Avatar"

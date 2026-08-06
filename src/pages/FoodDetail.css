@@ -52,7 +52,9 @@
   margin-bottom: 28px;
   padding-bottom: 18px;
 
-  border-bottom: 2px solid #333;
+  padding-bottom: 12px; 
+  border-bottom: 3px solid #333333; width: 90%;
+  margin: 0 auto 20px auto;
 }
 
 .detail-card label {
