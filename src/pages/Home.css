@@ -1,0 +1,217 @@
+/* 전반적인 레이아웃 세팅 (모바일 뷰 타겟) */
+.fridge-app-container {
+  width: 100%;
+  max-width: 450px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: #e2e7e9; /* 은은한 냉장고 내부 회색빛 배경 */
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 1. 상단 헤더 */
+.fridge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.search-bar-container {
+  position: relative;
+  flex: 1;
+  margin-right: 15px;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 12px 40px 12px 20px;
+  border-radius: 25px;
+  border: 2px solid #aebac1;
+  background-color: #ffffff;
+  outline: none;
+  font-size: 16px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.search-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7a8b94;
+}
+
+.recipe-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+/* 냉장고 내부 스페이스 및 선반 */
+.fridge-interior {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-bottom: 80px; /* 하단 버튼 공간 확보 */
+}
+
+.fridge-shelf {
+  border: none;
+  height: 4px;
+  background: linear-gradient(to bottom, #d1dadf, #bdcad0);
+  margin: 10px 0;
+  box-shadow: 0 2px 2px rgba(0,0,0,0.05);
+}
+
+/* 섹션 공통 (냉장/냉동 뱃지) */
+.fridge-section, .freezer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.section-badge {
+  background-color: #0b1d44; /* 남색 뱃지 */
+  color: #ffffff;
+  padding: 6px 24px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+/* 아이템 그리드 배치 (2열 배치) */
+.alert-section, .items-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+/* 식재료 아이템 카드 공통 스타일 */
+.fridge-item {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  transition: transform 0.2s;
+}
+
+.fridge-item:active {
+  transform: scale(0.98);
+}
+
+.icon {
+  font-size: 16px;
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.item-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333333;
+  flex: 1;
+}
+
+.d-day {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* 상태별 서식 (경고 vs 안전) */
+.alert-text {
+  color: #d63031; /* 빨간색 글씨 */
+}
+
+.safe-text {
+  color: #95a5a6; /* 회색 글씨 */
+}
+
+/* 5. 하단 버튼 영역 */
+.fridge-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  padding: 0 30px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  pointer-events: none; /* 컨테이너 자체는 터치 통과 */
+}
+
+.footer-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+  pointer-events: auto; /* 버튼만 터치 가능하게 */
+}
+
+.delete-btn {
+  background-color: #72be44; /* 초록색 휴지통 배경 */
+  color: white;
+}
+
+.add-btn {
+  background-color: #0b1d44; /* 남색 플러스 배경 */
+  color: white;
+}
+
+.warning-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  margin-right: 8px;
+}
+
+.search-icon {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  object-fit: contain;
+}
+
+.recipe-btn {
+  cursor: pointer;
+}
+
+.chef-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.check-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  margin-right: 8px;
+}
+
+.footer-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}

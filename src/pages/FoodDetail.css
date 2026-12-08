@@ -1,0 +1,126 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.detail-page {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    z-index: 1000;
+}
+
+.detail-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 340px;
+    
+
+    background: white;
+
+    border: 2px solid black;
+    border-radius: 36px;
+
+    padding: 36px 24px 28px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-card h2 {
+  text-align: center;
+
+  font-size: 22px;
+  font-weight: 800;
+
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+
+  padding-bottom: 12px; 
+  border-bottom: 3px solid #333333; width: 90%;
+  margin: 0 auto 20px auto;
+}
+
+.detail-card label {
+    margin-top: 10px;
+    margin-bottom: 5px;
+
+    font-size: 14px;
+}
+
+.detail-card input {
+  width: 100%;
+  height: 44px;
+
+  padding: 0 12px;
+
+  border: 1.5px solid #bbb;
+  border-radius: 10px;
+}
+
+.detail-card .trash,
+.detail-card .eat {
+  width: 230px;
+  height: 48px;
+
+  margin-top: 10px;
+
+  align-self: center;
+
+  border: none;
+  border-radius: 25px;
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+.detail-card button.trash {
+  background: #d94a38;
+  margin-top: 30px;
+}
+
+.eat {
+    background: #6abf4b;
+    margin-top: 15px;
+}
+
+.close-btn {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    width: auto;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    background: none;
+
+    color: black;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}

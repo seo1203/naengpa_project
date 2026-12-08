@@ -1,0 +1,113 @@
+/* 통계 모달 전체 오버레이 */
+.statistics-page {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+  box-sizing: border-box;
+  font-family: 'Pretendard', sans-serif;
+}
+
+/* 셰프 모달과 100% 동일한 카드 스타일 */
+.statistics-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 500px;
+  background-color: #ffffff;
+  border-radius: 36px;
+  border: 2px solid #000000;
+  padding: 36px 24px 28px 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* 닫기 (X) 버튼 */
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  border: none;
+  background: none;
+  font-size: 20px;
+  color: #333333;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+
+.statistics-card h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #000000;
+  margin: 0 0 0px 0;
+  text-align: center;
+  letter-spacing: -0.5px; 
+
+  padding-bottom: 12px; 
+  border-bottom: 3px solid #333333; width: 90%;
+}
+
+/* 타이틀 밑 구분선 */
+.title-divider {
+  width: 80%;
+  height: 2px;
+  background-color: #333333;
+  margin-bottom: 20px;
+}
+
+/* 차트 영역 */
+.chart-box {
+  width: 200px;
+  height: 200px;
+  margin: 10px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  margin-bottom: 30px;
+}
+
+/* 기록 데이터 리스트 영역 */
+.record-list {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background-color: #f8f9fa;
+  border-radius: 16px;
+  border: 1px solid #e9ecef;
+  text-align: left;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eatCount-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333333;
+  padding-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 애니메이션 효과 */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
